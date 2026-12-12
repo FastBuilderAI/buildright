@@ -1,8 +1,8 @@
-# 🛡️ BuildRight: One Skill to Rule 130+ Frameworks
+# 🛡️ BuildRight: Installation
 
 This guide provides the exact configuration to integrate BuildRight into your AI agent environment (Claude Desktop, Cursor, etc.). 
 
-By following these 2 steps, you replace hundreds of manual `.md` files with a single, autonomous ontological skill.
+By following these 2 steps, your agent can look up BuildRight rules as it works.
 
 ---
 
@@ -56,11 +56,9 @@ Once installed, restart your AI app and ask:
 
 > "Query the BuildRight standards for **OWASP_A01** and ensure my current code follows the **CLEAN_CODE_SOLID** principles."
 
-The AI will now pull the exact logic, data connections, and access controls from the 131-framework ontology in real-time.
+The AI will now pull the exact logic, data connections, and access controls from the BuildRight rules.
 
 ---
 
-## 💼 Enterprise Distribution
-For high-scale mesh deployments or air-gapped sync, please refer to:
-🔗 **[fastmemory-license.md](fastmemory-license.md)**
-🛡️💻🧠
+## 💼 Support
+For help running this in production, see [License and enterprise support](fastmemory-license.md).

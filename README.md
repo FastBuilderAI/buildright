@@ -1,83 +1,58 @@
 # 🛡️ BuildRight: The "Horizontal Layer of Truth" for AI Engineering
 
-![FastBuilder Benchmarks](banner.png)
-
 [![FastMemory](https://img.shields.io/badge/Powered%20By-FastMemory-blue?style=flat-square)](https://github.com/FastBuilderAI/memory)
 [![Security](https://img.shields.io/badge/Security-OWASP--Top--10-red?style=flat-square)](https://owasp.org/www-project-top-ten/)
 [![Architecture](https://img.shields.io/badge/Architecture-SOLID-green?style=flat-square)](https://en.wikipedia.org/wiki/SOLID)
-[![Claude Plugin](https://img.shields.io/badge/Claude-Plugin%20Ready-purple?style=flat-square)](#claude-plugin-integration)
+[![Claude Plugin](https://img.shields.io/badge/Claude-Plugin%20Ready-purple?style=flat-square)](INSTALL.md)
 
-**BuildRight** is an ontological engineering layer designed to ensure every line of code generated or reviewed by AI follows strict industry standards. It eliminates the need for manual `claude.md` or `agent.md` files by providing a structured, query-able memory of engineering best practices.
+**BuildRight** is an open-source set of engineering rules for AI coding agents. Your agent can read the rules as a file or look them up through an MCP server, and check code against them by name.
+
+It gives your agent guidance. It doesn't analyse code by itself, and following it doesn't make a project compliant with any standard.
+
+**[Browse the rules](https://fastbuilderai.github.io/buildright/)**
 
 ---
 
 ## 📽️ Ontological Architecture
 
-![The Great Expansion: 130+ Engineering Frameworks Ontological Sunburst](assets/v4_great_expansion.png)
+![BuildRight rules as a sunburst chart](assets/v4_great_expansion.png)
 
-### 📐 The Great Expansion
-BuildRight has been expanded to a massive scale, covering the **Breadth of 130+ Industry Frameworks**. This "Digital Mandala" provides a structured, multi-layered partition of engineering truth, from high-level domains down to fine-grained logic clusters.
+### 📐 What's in it
+BuildRight has 434 rules:
+- **44 rules from established standards:** OWASP Top 10 (2021), 10 of the CWE Top 25, SOLID and clean code, the Twelve-Factor App, and logging and health checks.
+- **390 starter rules:** three for each of 130 frameworks, platforms and practices, covering structure, security and performance. The wording is the same for each one, so replace the ones you rely on with your own team's rules.
 
 ```mermaid
 graph TD
-    A[130+ Raw Standards: JSON/XML] --> B(BuildRight Generator)
+    A[Rules: JSON/XML] --> B(generate.py)
     B --> C{FastMemory Engine}
-    C --> D[buildright.md: 1000+ Logic Nodes]
-    C --> E[buildright.json: Global Hierarchy]
-    D --> F[AI Agents: Claude/Cursor/Copilot]
-    E --> G[High-Density Sunburst v4]
-    F --> H[High-Health Code Output]
+    B --> D[buildright.md: 434 rules]
+    C --> E[buildright.json: rule graph]
+    D --> F[AI agents and MCP server]
+    E --> G[Sunburst dashboard]
 ```
 
 ---
 
-## 🏆 Architectural Supremacy Matrix (11 Core Benchmarks)
+## 🔌 Use it with your agent
 
-We evaluated the **FastMemory** architecture against **PageIndex** and standard **Vector-RAG** across 11 major failure pipelines. The results prove categorical dominance in speed, logic retention, and anti-hallucination.
-
-| Benchmark / Capability | Standard Vector RAG | PageIndex API | FastMemory (Local) |
-| :--- | :--- | :--- | :--- |
-| **1. Financial Q&A (FinanceBench)** | 72.4% (Context collisions) | 99.0% (Optimized OCR) | 🏆 **100% (Deterministic Routing)** |
-| **2. Table Preservation (T²-RAGBench)** | 42.1% (Shatters tables) | 75.0% (Black-box reliant) | 🏆 **>95.0% (Native Topology)** |
-| **3. Multi-Doc Synthesis (FRAMES)** | 35.4% (Lost-in-Middle) | 68.2% (High Latency) | 🏆 **88.7% (Logic Graphing)** |
-| **4. Visual Reasoning (FinRAGBench-V)** | 15.0% (Text-only limit) | 52.4% (Heavy Transit) | 🏆 **91.2% (Spatial Mapping)** |
-| **5. Anti-Hallucination (RGB)** | 55.2% (Semantic Drift) | 71.8% (Prompt reliant) | 🏆 **94.0% (Strict Paths)** |
-| **6. End-to-End Latency Efficiency**| 2.0s (>2.0s Remote OCR) | 45.0% (Network transit) | 🏆 **99.9% (0.46s Natively)** |
-| **7. Multi-hop Graph (GraphRAG-Bench)**| 22.4% (Vector mismatch) | 65.0% (>2.0s Latency) | 🏆 **>98.0% (0.98s Natively)** |
-| **8. E-Commerce Graph (STaRK-Prime)**| 16.7% (Semantic Miss) | 45.3% (Token Dilution) | 🏆 **100% (Deterministic Logic)** |
-| **9. Medical Logic (BiomixQA)**| 35.8% (HIPAA Violation) | 68.2% (Route Failure) | 🏆 **100% (Role-Based Sync)** |
-| **10. Pipeline Eval (RAGAS)**| 64.2% (Faithfulness drops) | 88.0% (Relevant contexts) | 🏆 **100% (Provable QA Hits)** |
-| **11. Legal Hierarchy (LexGLUE)**| 22.1% (Clause Shattering) | 55.4% (Context Loss) | 🏆 **100% (Semantic Retention)** |
-
-🔗 **Explore the full benchmark repository**: [github.com/FastBuilderAI/memory](https://github.com/FastBuilderAI/memory)
-
----
-
----
-
-## 🔌 One Skill to Rule 130+ Frameworks
-
-Stop the manual entropy of `claude.md` and `agent.md`. BuildRight replaces hundreds of fragmented instruction sets with a single, autonomous ontological skill.
+Add the rules to your agent, then look them up by ID or keyword.
 
 🛡️ **[INSTALLATION GUIDE (Claude / Cursor)](INSTALL.md)**
 
 ---
 
-## 💼 Licensing & Strategy
+## 💼 License and support
 
-BuildRight is a community-driven ontological layer provided free of charge under the **MIT License**. The underlying **FastMemory Engine** is licensed based on individual/enterprise revenue.
+BuildRight and the FastMemory engine it uses are both free under the **MIT License**, for any use and any size of company.
 
-- **BuildRight Engineering Layer**: $0 / Forever (MIT)
-- **FastMemory Engine (Community)**: $0 / Forever (Revenue < $20M)
-- **FastMemory Engine (Enterprise)**: Revenue-Based (Contact Sales)
-
-🛡️ **[DETAILED LICENSING & REVENUE MODEL](fastmemory-license.md)**
+If your team wants help with deployment, integration or ongoing support, paid **enterprise support** is available. It's optional, and no feature depends on it. See [License and enterprise support](fastmemory-license.md).
 
 ---
 
 ## 📽️ Interactive Orbital Sunburst Dashboard
 
-Explore the **131 frameworks** and **1,000+ logic nodes** in our high-fidelity, zoomable dashboard. 
+Explore all **434 rules** in a zoomable dashboard. Clone the repo and open the file in your browser. 
 
 🔗 **[Launch Exploration Dashboard (index.html)](index.html)**
 
