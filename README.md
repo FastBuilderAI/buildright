@@ -59,7 +59,7 @@ We evaluated the **FastMemory** architecture against **PageIndex** and standard 
 
 Stop the manual entropy of `claude.md` and `agent.md`. BuildRight replaces hundreds of fragmented instruction sets with a single, autonomous ontological skill.
 
-🛡️ **[INSTALLATION GUIDE (Claude / Cursor)](file:///Users/prabhatsingh/FastBuilderAI-Sales/buildright/INSTALL.md)**
+🛡️ **[INSTALLATION GUIDE (Claude / Cursor)](INSTALL.md)**
 
 ---
 
@@ -71,7 +71,7 @@ BuildRight is a community-driven ontological layer provided free of charge under
 - **FastMemory Engine (Community)**: $0 / Forever (Revenue < $20M)
 - **FastMemory Engine (Enterprise)**: Revenue-Based (Contact Sales)
 
-🛡️ **[DETAILED LICENSING & REVENUE MODEL (file:///Users/prabhatsingh/FastBuilderAI-Sales/memory/ENTERPRISE_PRICING.md)](file:///Users/prabhatsingh/FastBuilderAI-Sales/memory/ENTERPRISE_PRICING.md)**
+🛡️ **[DETAILED LICENSING & REVENUE MODEL](fastmemory-license.md)**
 
 ---
 
@@ -79,7 +79,7 @@ BuildRight is a community-driven ontological layer provided free of charge under
 
 Explore the **131 frameworks** and **1,000+ logic nodes** in our high-fidelity, zoomable dashboard. 
 
-🔗 **[Launch Exploration Dashboard (index.html)](file:///Users/prabhatsingh/FastBuilderAI-Sales/buildright/index.html)**
+🔗 **[Launch Exploration Dashboard (index.html)](index.html)**
 
 ---
 

@@ -1,16 +1,16 @@
-import json
-import os
-from typing import Any, Dict, List, Optional
-from mcp.server.fastapi import Context
+from pathlib import Path
+from typing import Any, Dict, List
 from mcp.server import Server
 import mcp.types as types
 from mcp.server.stdio import stdio_server
 
+import rules as rulebook
+
 # BuildRight: MCP Server for Claude Desktop
 # Provides real-time engineering health checks by querying the FastMemory ontological graph.
 
-GRAPH_PATH = "buildright.json"
-MD_PATH = "buildright.md"
+# Absolute, because MCP clients start servers from their own working directory.
+RULES = rulebook.load_rules(Path(__file__).resolve().parent / "buildright.md")
 
 server = Server("buildright")
 
@@ -56,12 +56,16 @@ async def handle_list_tools() -> List[types.Tool]:
         )
     ]
 
-def load_graph() -> List[Dict[str, Any]]:
-    """Load the clustered buildright.json graph."""
-    if not os.path.exists(GRAPH_PATH):
-        return []
-    with open(GRAPH_PATH, "r") as f:
-        return json.load(f)
+def describe(rule: Dict[str, str]) -> str:
+    return (
+        f"### [RULE: {rule['id']}]\n"
+        f"**Category**: {rule['category']}\n"
+        f"**Action**: {rule.get('action', '')}\n"
+        f"**Logic**: {rule.get('logic', '')}\n"
+        f"**Data Connections**: {rule.get('data_connections', '')}\n"
+        f"**Access**: {rule.get('access', '')}\n"
+        f"**Events**: {rule.get('events', '')}"
+    )
 
 @server.call_tool()
 async def handle_call_tool(
@@ -71,37 +75,23 @@ async def handle_call_tool(
     if not arguments:
         arguments = {}
 
-    graph = load_graph()
-    
     if name == "get_standards_overview":
-        frameworks = [block.get("name", "Unknown") for block in graph]
-        return [types.TextContent(type="text", text=f"BuildRight currently enforces: {', '.join(frameworks)}")]
+        return [types.TextContent(type="text", text=f"BuildRight has {len(RULES)} rules:\n{rulebook.overview(RULES)}")]
 
     elif name == "query_engineering_rule":
-        rule_id = arguments.get("rule_id", "").upper()
-        # Search for node in graph clusters
-        for component in graph:
-            for node in component.get("nodes", []):
-                if node.get("id") == rule_id:
-                    result = f"### [RULE: {rule_id}]\n"
-                    result += f"**Action**: {node.get('action')}\n"
-                    result += f"**Logic**: {node.get('logic', 'See buildright.md for full logic')}\n"
-                    result += f"**Data Connection**: {node.get('data_connections')}\n"
-                    return [types.TextContent(type="text", text=result)]
-        return [types.TextContent(type="text", text=f"Error: Rule ID '{rule_id}' not found in the ontological memory.")]
+        rule_id = arguments.get("rule_id", "")
+        matches = rulebook.find_by_id(RULES, rule_id)
+        if not matches:
+            return [types.TextContent(type="text", text=f"Error: Rule ID '{rule_id}' was not found. Use search_best_practices to look for it by keyword.")]
+        return [types.TextContent(type="text", text="\n\n".join(describe(r) for r in matches))]
 
     elif name == "search_best_practices":
-        query = arguments.get("query", "").lower()
-        matches = []
-        for component in graph:
-            for node in component.get("nodes", []):
-                if query in node.get("id", "").lower() or query in node.get("action", "").lower():
-                    matches.append(f"- {node.get('id')}: {node.get('action')}")
-        
+        query = arguments.get("query", "")
+        matches = rulebook.search(RULES, query)
         if not matches:
-            return [types.TextContent(type="text", text=f"No matches found for '{query}'.")]
-        
-        return [types.TextContent(type="text", text=f"Matches found:\n" + "\n".join(matches))]
+            return [types.TextContent(type="text", text=f"No rules found for '{query}'.")]
+        listed = "\n".join(f"- {r['id']}: {r.get('logic', '')}" for r in matches)
+        return [types.TextContent(type="text", text=f"{len(matches)} rules found:\n{listed}")]
 
     else:
         raise ValueError(f"Unknown tool: {name}")
