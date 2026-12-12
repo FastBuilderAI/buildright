@@ -23,7 +23,7 @@ pip install -r requirements.txt
 Open your `claude_desktop_config.json`:
 `~/Library/Application Support/Claude/claude_desktop_config.json`
 
-Add the following to your `mcpServers` list:
+Add the following to your `mcpServers` list (update the path to your local clone):
 
 ```json
 {
@@ -31,10 +31,10 @@ Add the following to your `mcpServers` list:
     "buildright": {
       "command": "python3",
       "args": [
-        "/Users/prabhatsingh/FastBuilderAI-Sales/buildright/mcp_server.py"
+        "/path/to/buildright/mcp_server.py"
       ],
       "env": {
-        "PYTHONPATH": "/Users/prabhatsingh/FastBuilderAI-Sales/buildright"
+        "PYTHONPATH": "/path/to/buildright"
       }
     }
   }
@@ -46,7 +46,7 @@ Add the following to your `mcpServers` list:
 2. Click **+ Add Server**.
 3. Name: `BuildRight`
 4. Type: `command`
-5. Command: `python3 /Users/prabhatsingh/FastBuilderAI-Sales/buildright/mcp_server.py`
+5. Command: `python3 /path/to/buildright/mcp_server.py`
 
 ---
 
@@ -62,5 +62,5 @@ The AI will now pull the exact logic, data connections, and access controls from
 
 ## 💼 Enterprise Distribution
 For high-scale mesh deployments or air-gapped sync, please refer to:
-🔗 **[ENTERPRISE_PRICING.md](../memory/ENTERPRISE_PRICING.md)**
+🔗 **[fastmemory-license.md](fastmemory-license.md)**
 🛡️💻🧠
